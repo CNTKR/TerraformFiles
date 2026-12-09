@@ -8,13 +8,13 @@ resources:
     - repository: masterBranch
       type: github
       name: YOUR_GITHUB_USERNAME/TerraformFiles
-      endpoint: github.com_CNTKR
+      endpoint: CNTKR
       ref: refs/heads/master
 
     - repository: featureBranch
       type: github
       name: YOUR_GITHUB_USERNAME/TerraformFiles
-      endpoint: github.com_CNTKR
+      endpoint: CNTKR
       ref: refs/heads/AB#123
 
 steps:

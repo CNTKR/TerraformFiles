@@ -7,29 +7,27 @@ resources:
   repositories:
     - repository: masterBranch
       type: github
-      name: YOUR_GITHUB_USERNAME/TerraformFiles
+      name: CNTKR/TerraformFiles
       endpoint: CNTKR
       ref: refs/heads/master
 
     - repository: featureBranch
       type: github
-      name: YOUR_GITHUB_USERNAME/TerraformFiles
+      name: CNTKR/TerraformFiles
       endpoint: CNTKR
-      ref: refs/heads/AB#123
+      ref: 'refs/heads/AB#123'
 
 steps:
   - checkout: masterBranch
-    displayName: 'Checkout master branch'
     path: s/master
 
   - checkout: featureBranch
-    displayName: 'Checkout AB#123 branch'
     path: s/feature
 
   - script: |
-      echo "Listing master branch files"
+      echo "Master branch files:"
       ls -la $(Pipeline.Workspace)/s/master
 
-      echo "Listing AB#123 branch files"
+      echo "AB#123 branch files:"
       ls -la $(Pipeline.Workspace)/s/feature
     displayName: 'Verify both branches'
